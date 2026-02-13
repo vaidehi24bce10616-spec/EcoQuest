@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoQuest - Learn. Play. Save the Planet.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2d7a3e;
+            --light-green: #4caf50;
+            --accent-green: #66bb6a;
+            --soft-green: #a5d6a7;
+            --earth-brown: #8d6e63;
+            --soft-blue: #81c784;
+            --bg-light: #f1f8f4;
+            --white: #ffffff;
+            --text-dark: #2c3e50;
+            --shadow: rgba(45, 122, 62, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f1f8f4 0%, #e8f5e9 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+        .logo span {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--light-green);
+        }
+
+        .eco-points {
+            background: linear-gradient(135deg, var(--light-green), var(--accent-green));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px var(--shadow);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--light-green), var(--accent-green));
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 6px 20px var(--shadow);
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(45, 122, 62, 0.3);
+        }
+
+        /* Cards Section */
+        .section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 3rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 20px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(45, 122, 62, 0.25);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .card h3 {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-button {
+            background: var(--soft-green);
+            color: var(--primary-green);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .card-button:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        /* Game Container */
+        .game-container {
+            display: none;
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .back-button {
+            background: var(--earth-brown);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .score-display {
+            background: var(--soft-green);
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+        /* Waste Segregation Game */
+        .waste-game {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .bin {
+            background: linear-gradient(135deg, var(--bg-light), var(--white));
+            border: 3px dashed var(--primary-green);
+            border-radius: 15px;
+            padding: 2rem 1rem;
+            min-height: 250px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .bin.drag-over {
+            background: var(--soft-green);
+            transform: scale(1.05);
+        }
+
+        .bin h4 {
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .bin-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .waste-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .waste-item {
+            background: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            cursor: grab;
+            box-shadow: 0 4px 10px var(--shadow);
+            font-weight: 500;
+            transition: transform 0.2s;
+        }
+
+        .waste-item:active {
+            cursor: grabbing;
+            transform: scale(1.1);
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            text-align: center;
+        }
+
+        .question-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .question-card h3 {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option {
+            background: var(--white);
+            padding: 1.5rem;
+            border: 2px solid var(--soft-green);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .option:hover {
+            background: var(--soft-green);
+            transform: translateX(10px);
+        }
+
+        .option.correct {
+            background: var(--light-green);
+            color: white;
+            border-color: var(--light-green);
+        }
+
+        .option.wrong {
+            background: #ef5350;
+            color: white;
+            border-color: #ef5350;
+        }
+
+        /* Leaderboard */
+        .leaderboard-table {
+            width: 100%;
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .leaderboard-table th {
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            color: white;
+            padding: 1.5rem;
+            text-align: left;
+        }
+
+        .leaderboard-table td {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--bg-light);
+        }
+
+        .leaderboard-table tr:hover {
+            background: var(--bg-light);
+        }
+
+        .rank {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .badge.gold {
+            background: #ffd700;
+            color: #8b6914;
+        }
+
+        .badge.silver {
+            background: #c0c0c0;
+            color: #5a5a5a;
+        }
+
+        .badge.bronze {
+            background: #cd7f32;
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-green);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .waste-game {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <span>🌱</span>
+            <span>EcoQuest</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showHome()">Home</a></li>
+            <li><a href="#" onclick="showDashboard()">Dashboard</a></li>
+            <li><a href="#" onclick="showLeaderboard()">Leaderboard</a></li>
+        </ul>
+        <div class="eco-points">🏆 <span id="totalPoints">0</span> Eco-Points</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div id="home-section">
+        <div class="hero">
+            <h1>🌍 Welcome to EcoQuest</h1>
+            <p>Learn. Play. Save the Planet.</p>
+            <p>Join millions of students in India making environmental education fun and impactful through gamified learning!</p>
+            <button class="cta-button" onclick="showDashboard()">Start Your Eco-Journey</button>
+        </div>
+
+        <!-- Features Section -->
+        <div class="section">
+            <h2 class="section-title">Why EcoQuest?</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <span class="card-icon">🎮</span>
+                    <h3>Interactive Games</h3>
+                    <p>Learn waste segregation, water conservation, and climate action through fun, engaging games.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🏆</span>
+                    <h3>Earn Rewards</h3>
+                    <p>Collect eco-points, unlock badges, and climb the leaderboard as you learn!</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🌱</span>
+                    <h3>Real-World Impact</h3>
+                    <p>Track your green actions like tree planting and plastic reduction in real life.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard-section" class="section hidden">
+        <h2 class="section-title">Choose Your Quest</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <span class="card-icon">♻️</span>
+                <h3>Waste Segregation Challenge</h3>
+                <p>Learn to sort waste correctly! Drag items into the right bins and earn eco-points.</p>
+                <button class="card-button" onclick="startWasteGame()">Play Now</button>
+            </div>
+            <div class="card">
+                <span class="card-icon">📚</span>
+                <h3>Eco Quiz Challenge</h3>
+                <p>Test your environmental knowledge with adaptive quizzes on sustainability topics.</p>
+                <button class="card-button" onclick="startQuiz()">Start Quiz</button>
+            </div>
+            <div class="card">
+                <span class="card-icon">🌳</span>
+                <h3>Real-World Actions</h3>
+                <p>Log your green activities like planting trees, saving water, and reducing plastic use.</p>
+                <button class="card-button" onclick="alert('Feature coming soon! Track your real-world eco-actions.')">Log Actions</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Waste Segregation Game -->
+    <div id="waste-game-section" class="game-container">
+        <div class="game-header">
+            <button class="back-button" onclick="showDashboard()">← Back to Dashboard</button>
+            <h2 style="color: var(--primary-green);">♻️ Waste Segregation Challenge</h2>
+            <div class="score-display">Score: <span id="gameScore">0</span></div>
+        </div>
+
+        <div class="waste-items" id="wasteItems">
+            <div class="waste-item" draggable="true" data-type="wet">🍌 Banana Peel</div>
+            <div class="waste-item" draggable="true" data-type="dry">📰 Newspaper</div>
+            <div class="waste-item" draggable="true" data-type="dry">📦 Cardboard Box</div>
+            <div class="waste-item" draggable="true" data-type="wet">🍎 Apple Core</div>
+            <div class="waste-item" draggable="true" data-type="hazardous">🔋 Battery</div>
+            <div class="waste-item" draggable="true" data-type="dry">🥤 Plastic Bottle</div>
+            <div class="waste-item" draggable="true" data-type="wet">🥕 Vegetable Scraps</div>
+            <div class="waste-item" draggable="true" data-type="hazardous">💊 Medicine</div>
+        </div>
+
+        <div class="waste-game">
+            <div class="bin" data-bin-type="wet" ondrop="drop(event)" ondragover="allowDrop(event)" ondragleave="dragLeave(event)">
+                <div class="bin-icon">🗑️</div>
+                <h4>Wet Waste</h4>
+                <p>Biodegradable items</p>
+            </div>
+            <div class="bin" data-bin-type="dry" ondrop="drop(event)" ondragover="allowDrop(event)" ondragleave="dragLeave(event)">
+                <div class="bin-icon">♻️</div>
+                <h4>Dry Waste</h4>
+                <p>Recyclable items</p>
+            </div>
+            <div class="bin" data-bin-type="hazardous" ondrop="drop(event)" ondragover="allowDrop(event)" ondragleave="dragLeave(event)">
+                <div class="bin-icon">⚠️</div>
+                <h4>Hazardous Waste</h4>
+                <p>Harmful materials</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quiz-section" class="game-container">
+        <div class="game-header">
+            <button class="back-button" onclick="showDashboard()">← Back to Dashboard</button>
+            <h2 style="color: var(--primary-green);">📚 Eco Quiz Challenge</h2>
+            <div class="score-display">Score: <span id="quizScore">0</span></div>
+        </div>
+
+        <div class="quiz-container">
+            <div class="question-card">
+                <h3 id="questionText">Which of the following is a renewable energy source?</h3>
+                <div class="options" id="optionsContainer">
+                    <div class="option" onclick="checkAnswer(this, true)">Solar Power</div>
+                    <div class="option" onclick="checkAnswer(this, false)">Coal</div>
+                    <div class="option" onclick="checkAnswer(this, false)">Natural Gas</div>
+                    <div class="option" onclick="checkAnswer(this, false)">Petroleum</div>
+                </div>
+            </div>
+            <button class="cta-button" onclick="nextQuestion()" id="nextBtn" style="display: none;">Next Question</button>
+        </div>
+    </div>
+
+    <!-- Leaderboard Section -->
+    <div id="leaderboard-section" class="section hidden">
+        <h2 class="section-title">🏆 Top Eco-Warriors</h2>
+        <table class="leaderboard-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player Name</th>
+                    <th>Eco-Points</th>
+                    <th>Badges</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="rank">🥇 1</td>
+                    <td>Aarav Sharma</td>
+                    <td>2,450</td>
+                    <td><span class="badge gold">Gold Master</span></td>
+                </tr>
+                <tr>
+                    <td class="rank">🥈 2</td>
+                    <td>Priya Patel</td>
+                    <td>2,120</td>
+                    <td><span class="badge silver">Silver Hero</span></td>
+                </tr>
+                <tr>
+                    <td class="rank">🥉 3</td>
+                    <td>Rohan Singh</td>
+                    <td>1,980</td>
+                    <td><span class="badge bronze">Bronze Star</span></td>
+                </tr>
+                <tr>
+                    <td class="rank">4</td>
+                    <td>Ananya Reddy</td>
+                    <td>1,750</td>
+                    <td><span class="badge" style="background: var(--soft-green);">Eco Champion</span></td>
+                </tr>
+                <tr>
+                    <td class="rank">5</td>
+                    <td>Vaidehi Gupta</td>
+                    <td>1,640</td>
+                    <td><span class="badge" style="background: var(--soft-green);">Green Guardian</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>EcoQuest</strong> - Empowering India's Students for a Sustainable Future</p>
+        <p>Supporting Swachh Bharat Abhiyan | Aligned with NEP 2020</p>
+        <p>© 2026 HackHERs Team | INNOVIT 2026</p>
+    </footer>
+
+    <script>
+        let totalPoints = 0;
+        let gameScore = 0;
+        let quizScore = 0;
+        let currentQuestion = 0;
+
+        const quizQuestions = [
+            {
+                question: "Which of the following is a renewable energy source?",
+                options: ["Solar Power", "Coal", "Natural Gas", "Petroleum"],
+                correct: 0
+            },
+            {
+                question: "What percentage of Earth's water is freshwater?",
+                options: ["71%", "50%", "3%", "10%"],
+                correct: 2
+            },
+            {
+                question: "Which gas is primarily responsible for global warming?",
+                options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+                correct: 2
+            },
+            {
+                question: "What does the '3 R's' stand for in waste management?",
+                options: ["Reduce, Reuse, Recycle", "Remove, Restore, Renew", "React, Respond, Recover", "Replace, Reform, Rebuild"],
+                correct: 0
+            }
+        ];
+
+        // Navigation functions
+        function showHome() {
+            document.getElementById('home-section').classList.remove('hidden');
+            document.getElementById('dashboard-section').classList.add('hidden');
+            document.getElementById('waste-game-section').style.display = 'none';
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('leaderboard-section').classList.add('hidden');
+        }
+
+        function showDashboard() {
+            document.getElementById('home-section').classList.add('hidden');
+            document.getElementById('dashboard-section').classList.remove('hidden');
+            document.getElementById('waste-game-section').style.display = 'none';
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('leaderboard-section').classList.add('hidden');
+        }
+
+        function showLeaderboard() {
+            document.getElementById('home-section').classList.add('hidden');
+            document.getElementById('dashboard-section').classList.add('hidden');
+            document.getElementById('waste-game-section').style.display = 'none';
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('leaderboard-section').classList.remove('hidden');
+        }
+
+        function startWasteGame() {
+            document.getElementById('dashboard-section').classList.add('hidden');
+            document.getElementById('waste-game-section').style.display = 'block';
+            gameScore = 0;
+            document.getElementById('gameScore').textContent = gameScore;
+            resetWasteItems();
+        }
+
+        function startQuiz() {
+            document.getElementById('dashboard-section').classList.add('hidden');
+            document.getElementById('quiz-section').style.display = 'block';
+            quizScore = 0;
+            currentQuestion = 0;
+            document.getElementById('quizScore').textContent = quizScore;
+            loadQuestion();
+        }
+
+        // Drag and drop functions
+        let draggedItem = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const items = document.querySelectorAll('.waste-item');
+            items.forEach(item => {
+                item.addEventListener('dragstart', dragStart);
+            });
+        });
+
+        function dragStart(e) {
+            draggedItem = e.target;
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function allowDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('drag-over');
+        }
+
+        function dragLeave(e) {
+            e.currentTarget.classList.remove('drag-over');
+        }
+
+        function drop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            
+            if (draggedItem) {
+                const itemType = draggedItem.getAttribute('data-type');
+                const binType = e.currentTarget.getAttribute('data-bin-type');
+                
+                if (itemType === binType) {
+                    draggedItem.style.display = 'none';
+                    gameScore += 100;
+                    document.getElementById('gameScore').textContent = gameScore;
+                    totalPoints += 100;
+                    document.getElementById('totalPoints').textContent = totalPoints;
+                    
+                    // Check if all items are sorted
+                    const remainingItems = document.querySelectorAll('.waste-item[style=""]');
+                    if (document.querySelectorAll('.waste-item:not([style*="display: none"])').length === 0) {
+                        setTimeout(() => {
+                            alert('🎉 Congratulations! You sorted all waste correctly! +' + gameScore + ' eco-points earned!');
+                            resetWasteItems();
+                        }, 300);
+                    }
+                } else {
+                    alert('❌ Oops! That item belongs in a different bin. Try again!');
+                }
+            }
+        }
+
+        function resetWasteItems() {
+            const items = document.querySelectorAll('.waste-item');
+            items.forEach(item => {
+                item.style.display = 'inline-block';
+            });
+        }
+
+        // Quiz functions
+        function loadQuestion() {
+            if (currentQuestion >= quizQuestions.length) {
+                alert('🎉 Quiz Complete! You earned ' + quizScore + ' eco-points!');
+                showDashboard();
+                return;
+            }
+
+            const q = quizQuestions[currentQuestion];
+            document.getElementById('questionText').textContent = q.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = function() { checkAnswer(this, index === q.correct); };
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            document.getElementById('nextBtn').style.display = 'none';
+        }
+
+        function checkAnswer(element, isCorrect) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+
+            if (isCorrect) {
+                element.classList.add('correct');
+                quizScore += 50;
+                totalPoints += 50;
+                document.getElementById('quizScore').textContent = quizScore;
+                document.getElementById('totalPoints').textContent = totalPoints;
+            } else {
+                element.classList.add('wrong');
+                // Show correct answer
+                const correctIndex = quizQuestions[currentQuestion].correct;
+                options[correctIndex].classList.add('correct');
+            }
+
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            loadQuestion();
+        }
+    </script>
+</body>
+</html>
